@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELTEX Alatau — Сетевое оборудование в Казахстане</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue-dark: #0a1628;
+  --blue-mid: #0f2547;
+  --blue-accent: #1d4ed8;
+  --blue-bright: #3b82f6;
+  --cyan: #06b6d4;
+  --cyan-light: #67e8f9;
+  --white: #ffffff;
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-400: #94a3b8;
+  --gray-600: #475569;
+  --gray-800: #1e293b;
+  --green: #22c55e;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+  --shadow-md: 0 4px 16px rgba(0,0,0,.10);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,.15);
+  --shadow-xl: 0 24px 64px rgba(0,0,0,.20);
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --transition: 0.22s ease;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--white);
+  color: var(--gray-800);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ===== UTILITY ===== */
+.container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.hidden { display: none !important; }
+
+/* ===== HEADER ===== */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(10, 22, 40, 0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  transition: var(--transition);
+}
+.site-header.scrolled {
+  background: rgba(10, 22, 40, 0.98);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+}
+.header-inner {
+  max-width: 1180px; margin: 0 auto;
+  padding: 0 24px;
+  height: 68px;
+  display: flex; align-items: center; gap: 32px;
+}
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none; flex-shrink: 0;
+}
+.logo-mark {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--blue-accent), var(--cyan));
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700; font-size: 18px; color: white;
+}
+.logo-text {
+  font-family: var(--font-display);
+  font-weight: 700; font-size: 18px;
+  color: white; letter-spacing: -0.3px;
+}
+.logo-text span { color: var(--cyan); }
+
+.main-nav { display: flex; gap: 4px; flex: 1; }
+.main-nav a {
+  font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.75);
+  text-decoration: none; padding: 6px 14px; border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+.main-nav a:hover { color: white; background: rgba(255,255,255,0.08); }
+
+.header-actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.header-phone {
+  font-size: 14px; font-weight: 600; color: var(--cyan-light);
+  text-decoration: none;
+}
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 4px;
+}
+.hamburger span { width: 22px; height: 2px; background: white; border-radius: 2px; display: block; }
+
+/* ===== BUTTONS ===== */
+.btn-primary {
+  background: linear-gradient(135deg, var(--blue-accent), var(--cyan));
+  color: white; border: none; border-radius: var(--radius-md);
+  padding: 12px 24px; font-size: 15px; font-weight: 600;
+  cursor: pointer; transition: var(--transition);
+  white-space: nowrap;
+}
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(29,78,216,0.4); }
+.btn-primary.btn-lg { padding: 16px 32px; font-size: 16px; border-radius: var(--radius-lg); }
+.btn-primary.btn-full { width: 100%; }
+.btn-primary.btn-sm { padding: 8px 18px; font-size: 14px; }
+
+.btn-outline {
+  background: transparent; color: white;
+  border: 1.5px solid rgba(255,255,255,0.4);
+  border-radius: var(--radius-md); padding: 8px 18px;
+  font-size: 14px; font-weight: 600; cursor: pointer; transition: var(--transition);
+}
+.btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+.btn-outline.btn-sm { padding: 7px 16px; font-size: 13px; }
+
+.btn-ghost {
+  background: rgba(255,255,255,0.08);
+  color: white; border: 1.5px solid rgba(255,255,255,0.25);
+  border-radius: var(--radius-lg); padding: 16px 32px;
+  font-size: 16px; font-weight: 600; cursor: pointer; transition: var(--transition);
+  text-decoration: none; display: inline-block;
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.4); }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--blue-dark) 0%, #0c1f3f 50%, #0d2b50 100%);
+  display: flex; align-items: center;
+  padding: 100px 24px 60px;
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; pointer-events: none;
+}
+.circuit-lines {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(6,182,212,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(29,78,216,0.12) 0%, transparent 45%),
+    radial-gradient(circle at 60% 80%, rgba(6,182,212,0.05) 0%, transparent 40%);
+}
+.circuit-lines::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(6,182,212,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6,182,212,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-content {
+  max-width: 1180px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center; gap: 48px; width: 100%;
+  position: relative; z-index: 1;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(6,182,212,0.1); border: 1px solid rgba(6,182,212,0.3);
+  color: var(--cyan-light); font-size: 13px; font-weight: 500;
+  padding: 6px 14px; border-radius: 100px; margin-bottom: 20px;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 700; color: white;
+  line-height: 1.1; letter-spacing: -1.5px;
+  margin-bottom: 20px;
+}
+.gradient-text {
+  background: linear-gradient(90deg, var(--blue-bright), var(--cyan));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-desc {
+  font-size: 17px; color: rgba(255,255,255,0.65);
+  line-height: 1.7; margin-bottom: 32px; max-width: 480px;
+}
+.hero-cta { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+.hero-stats {
+  display: flex; align-items: center; gap: 0;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-lg); padding: 20px 28px;
+  width: fit-content;
+}
+.stat { display: flex; flex-direction: column; align-items: center; padding: 0 24px; }
+.stat:first-child { padding-left: 0; }
+.stat-num { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: white; }
+.stat-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+.stat-divider { width: 1px; height: 40px; background: rgba(255,255,255,0.12); flex-shrink: 0; }
+
+.hero-visual { display: flex; justify-content: center; align-items: center; }
+.device-showcase { position: relative; }
+.hero-device {
+  width: 100%; max-width: 520px;
+  border-radius: var(--radius-xl); object-fit: cover;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.06);
+}
+.device-glow {
+  position: absolute; inset: -40px;
+  background: radial-gradient(ellipse at center, rgba(6,182,212,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ===== CATEGORIES ===== */
+.categories-strip {
+  background: var(--gray-50);
+  border-bottom: 1px solid var(--gray-200);
+  padding: 20px 0;
+  position: sticky; top: 68px; z-index: 50;
+}
+.cat-chips { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+.cat-chips::-webkit-scrollbar { height: 0; }
+.cat-chip {
+  padding: 8px 20px; border-radius: 100px;
+  background: white; border: 1.5px solid var(--gray-200);
+  font-size: 14px; font-weight: 500; color: var(--gray-600);
+  cursor: pointer; transition: var(--transition); white-space: nowrap;
+}
+.cat-chip:hover { border-color: var(--blue-accent); color: var(--blue-accent); }
+.cat-chip.active {
+  background: var(--blue-dark); color: white; border-color: var(--blue-dark);
+}
+
+/* ===== PRODUCTS ===== */
+.products-section { padding: 64px 0; background: white; }
+.section-header { margin-bottom: 40px; }
+.section-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 700; color: var(--blue-dark);
+  letter-spacing: -0.5px;
+}
+.section-header p { font-size: 16px; color: var(--gray-600); margin-top: 8px; }
+.section-header.light h2 { color: white; }
+.section-header.light p { color: rgba(255,255,255,0.65); }
+.section-eyebrow {
+  font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--cyan); margin-bottom: 10px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.product-card {
+  background: white; border-radius: var(--radius-lg);
+  border: 1.5px solid var(--gray-200);
+  overflow: hidden; transition: var(--transition);
+  cursor: pointer; position: relative;
+}
+.product-card:hover {
+  border-color: var(--blue-bright);
+  box-shadow: 0 8px 32px rgba(29,78,216,0.12);
+  transform: translateY(-3px);
+}
+.product-card-img {
+  width: 100%; height: 180px; object-fit: cover;
+  background: var(--gray-100);
+  transition: var(--transition);
+}
+.product-card:hover .product-card-img { transform: scale(1.03); }
+.product-img-wrap { overflow: hidden; position: relative; }
+.product-badge {
+  position: absolute; top: 12px; left: 12px;
+  background: linear-gradient(135deg, var(--blue-accent), var(--cyan));
+  color: white; font-size: 11px; font-weight: 600;
+  padding: 4px 10px; border-radius: 100px;
+}
+.product-card-body { padding: 18px 20px 20px; }
+.product-category {
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--blue-bright); margin-bottom: 6px;
+}
+.product-name {
+  font-family: var(--font-display);
+  font-size: 17px; font-weight: 600; color: var(--blue-dark);
+  margin-bottom: 8px; line-height: 1.3;
+}
+.product-specs {
+  font-size: 13px; color: var(--gray-600);
+  line-height: 1.6; margin-bottom: 14px;
+}
+.product-spec-tag {
+  display: inline-block;
+  background: var(--gray-100); color: var(--gray-600);
+  font-size: 11px; padding: 3px 8px; border-radius: 4px; margin: 2px 2px 0 0;
+}
+.product-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 12px; border-top: 1px solid var(--gray-100);
+}
+.product-action {
+  font-size: 13px; font-weight: 600; color: var(--blue-accent);
+  text-decoration: none; transition: var(--transition);
+}
+.product-action:hover { color: var(--cyan); }
+
+/* ===== SOLUTIONS ===== */
+.solutions-section {
+  background: linear-gradient(135deg, var(--blue-dark), #0e2246);
+  padding: 80px 0;
+}
+.solutions-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+.solution-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-lg); padding: 28px;
+  transition: var(--transition);
+}
+.solution-card:hover {
+  background: rgba(255,255,255,0.09);
+  border-color: rgba(6,182,212,0.35);
+  transform: translateY(-4px);
+}
+.sol-icon { font-size: 36px; margin-bottom: 14px; }
+.solution-card h3 {
+  font-family: var(--font-display);
+  font-size: 18px; font-weight: 600; color: white; margin-bottom: 10px;
+}
+.solution-card p { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.6; margin-bottom: 18px; }
+.sol-link { font-size: 14px; font-weight: 600; color: var(--cyan); text-decoration: none; transition: var(--transition); }
+.sol-link:hover { color: var(--cyan-light); }
+
+/* ===== SERVICES ===== */
+.services-section { padding: 80px 0; background: var(--gray-50); }
+.services-list { display: flex; flex-direction: column; gap: 24px; }
+.service-item {
+  background: white; border-radius: var(--radius-lg);
+  border: 1.5px solid var(--gray-200);
+  display: flex; align-items: center; gap: 28px;
+  padding: 28px 32px; transition: var(--transition);
+}
+.service-item:hover { border-color: var(--blue-bright); box-shadow: var(--shadow-md); }
+.serv-num {
+  font-family: var(--font-display);
+  font-size: 40px; font-weight: 700;
+  color: var(--gray-200); flex-shrink: 0; width: 56px;
+}
+.serv-content { flex: 1; }
+.serv-content h3 { font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--blue-dark); margin-bottom: 6px; }
+.serv-content p { font-size: 15px; color: var(--gray-600); }
+.serv-img {
+  width: 100px; height: 70px; object-fit: cover;
+  border-radius: var(--radius-md); flex-shrink: 0;
+}
+
+/* ===== NEWS ===== */
+.news-section { padding: 80px 0; }
+.news-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 24px;
+}
+.news-card {
+  background: white; border-radius: var(--radius-lg);
+  border: 1.5px solid var(--gray-200);
+  overflow: hidden; transition: var(--transition);
+}
+.news-card:hover { border-color: var(--blue-bright); box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.news-img { width: 100%; object-fit: cover; display: block; }
+.news-card.featured .news-img { height: 220px; }
+.news-card:not(.featured) .news-img { height: 140px; }
+.news-body { padding: 20px; }
+.news-tag {
+  display: inline-block;
+  background: rgba(29,78,216,0.08); color: var(--blue-accent);
+  font-size: 11px; font-weight: 600; letter-spacing: 0.5px;
+  padding: 3px 10px; border-radius: 100px; margin-bottom: 10px;
+}
+.news-card h3 {
+  font-family: var(--font-display);
+  font-size: 16px; font-weight: 600; color: var(--blue-dark);
+  line-height: 1.4; margin-bottom: 8px;
+}
+.news-card.featured h3 { font-size: 20px; margin-bottom: 10px; }
+.news-card p { font-size: 14px; color: var(--gray-600); line-height: 1.6; margin-bottom: 12px; }
+.news-date { font-size: 12px; color: var(--gray-400); }
+
+/* ===== ABOUT ===== */
+.about-section { padding: 80px 0; background: white; }
+.about-inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 64px; align-items: center;
+}
+.about-text h2 {
+  font-family: var(--font-display); font-size: 36px; font-weight: 700;
+  color: var(--blue-dark); margin-bottom: 20px; letter-spacing: -0.5px;
+}
+.about-text p { font-size: 16px; color: var(--gray-600); line-height: 1.7; margin-bottom: 16px; }
+.about-contacts { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
+.contact-item { display: flex; align-items: center; gap: 12px; font-size: 15px; }
+.c-icon { font-size: 18px; }
+.contact-item a { color: var(--blue-accent); text-decoration: none; font-weight: 500; }
+.contact-item a:hover { text-decoration: underline; }
+.about-visual { position: relative; }
+.about-img {
+  width: 100%; border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+}
+.about-badge {
+  position: absolute; bottom: 24px; left: -24px;
+  background: white; border-radius: var(--radius-md);
+  padding: 16px 20px; box-shadow: var(--shadow-lg);
+  display: flex; flex-direction: column; align-items: center;
+}
+.badge-year { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--blue-dark); }
+.badge-label { font-size: 11px; color: var(--gray-400); margin-top: 2px; }
+
+/* ===== CTA SECTION ===== */
+.cta-section {
+  background: linear-gradient(135deg, var(--blue-accent), var(--cyan));
+  padding: 72px 0;
+}
+.cta-inner { text-align: center; }
+.cta-inner h2 {
+  font-family: var(--font-display); font-size: 38px; font-weight: 700;
+  color: white; margin-bottom: 12px; letter-spacing: -0.5px;
+}
+.cta-inner p { font-size: 17px; color: rgba(255,255,255,0.85); margin-bottom: 36px; }
+.cta-form {
+  display: flex; gap: 12px; justify-content: center;
+  flex-wrap: wrap; max-width: 600px; margin: 0 auto;
+}
+.cta-form input {
+  flex: 1 1 180px; padding: 14px 18px;
+  border: none; border-radius: var(--radius-md);
+  font-size: 15px; background: rgba(255,255,255,0.95);
+  outline: none; color: var(--gray-800);
+}
+.cta-form .btn-primary {
+  background: var(--blue-dark); flex-shrink: 0;
+}
+.cta-success {
+  margin-top: 16px; font-size: 16px; font-weight: 600; color: white;
+}
+
+/* ===== FOOTER ===== */
+.site-footer {
+  background: var(--blue-dark); padding: 56px 0 0;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px; margin-bottom: 48px;
+}
+.footer-brand .logo { margin-bottom: 14px; }
+.footer-brand p { font-size: 14px; color: rgba(255,255,255,0.5); margin-bottom: 20px; }
+.social-links { display: flex; gap: 10px; }
+.social-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.08); border-radius: var(--radius-sm);
+  font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.6);
+  text-decoration: none; transition: var(--transition);
+}
+.social-btn:hover { background: rgba(255,255,255,0.16); color: white; }
+.footer-col h4 { font-size: 14px; font-weight: 600; color: white; margin-bottom: 16px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul a { font-size: 14px; color: rgba(255,255,255,0.5); text-decoration: none; transition: var(--transition); }
+.footer-col ul a:hover { color: var(--cyan-light); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 20px 0;
+  display: flex; justify-content: space-between;
+  font-size: 13px; color: rgba(255,255,255,0.35);
+}
+
+/* ===== AUTH MODAL ===== */
+.auth-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(10, 22, 40, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+}
+.auth-modal {
+  background: white; border-radius: var(--radius-xl);
+  padding: 40px; width: 100%; max-width: 420px;
+  position: relative; box-shadow: var(--shadow-xl);
+  animation: modalIn 0.25s ease;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.modal-close {
+  position: absolute; top: 16px; right: 16px;
+  background: var(--gray-100); border: none; border-radius: 50%;
+  width: 32px; height: 32px; font-size: 14px; cursor: pointer;
+  color: var(--gray-600); transition: var(--transition);
+}
+.modal-close:hover { background: var(--gray-200); }
+.auth-tabs {
+  display: flex; gap: 4px; background: var(--gray-100);
+  border-radius: var(--radius-md); padding: 4px; margin-bottom: 28px;
+}
+.auth-tab {
+  flex: 1; padding: 9px; border: none; border-radius: var(--radius-sm);
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  background: transparent; color: var(--gray-600); transition: var(--transition);
+}
+.auth-tab.active { background: white; color: var(--blue-dark); box-shadow: var(--shadow-sm); }
+.auth-form h2 {
+  font-family: var(--font-display); font-size: 24px; font-weight: 700;
+  color: var(--blue-dark); margin-bottom: 4px;
+}
+.auth-sub { font-size: 14px; color: var(--gray-400); margin-bottom: 24px; }
+.field-group { margin-bottom: 16px; }
+.field-group label { display: block; font-size: 13px; font-weight: 600; color: var(--gray-800); margin-bottom: 6px; }
+.field-group input {
+  width: 100%; padding: 12px 14px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-md); font-size: 15px;
+  outline: none; transition: var(--transition);
+  font-family: var(--font-body);
+}
+.field-group input:focus { border-color: var(--blue-accent); box-shadow: 0 0 0 3px rgba(29,78,216,0.1); }
+.auth-error {
+  background: #fef2f2; border: 1px solid #fecaca;
+  color: #dc2626; font-size: 13px; padding: 10px 14px;
+  border-radius: var(--radius-sm); margin-bottom: 16px;
+}
+.btn-full { margin-top: 4px; }
+.auth-switch { font-size: 13px; color: var(--gray-400); text-align: center; margin-top: 16px; }
+.auth-switch a { color: var(--blue-accent); text-decoration: none; font-weight: 600; }
+
+/* User menu in header */
+.user-menu {
+  display: flex; align-items: center; gap: 10px;
+}
+.user-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue-accent), var(--cyan));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; color: white;
+  flex-shrink: 0;
+}
+.user-name { font-size: 13px; font-weight: 600; color: white; }
+.btn-logout {
+  background: none; border: none; color: rgba(255,255,255,0.5);
+  font-size: 12px; cursor: pointer; padding: 4px 8px;
+  transition: var(--transition); border-radius: 4px;
+}
+.btn-logout:hover { color: #f87171; background: rgba(248,113,113,0.08); }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed; bottom: 28px; right: 28px; z-index: 300;
+  background: var(--blue-dark); color: white;
+  padding: 14px 20px; border-radius: var(--radius-md);
+  font-size: 14px; font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  animation: toastIn 0.3s ease;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .news-grid { grid-template-columns: 1fr 1fr; }
+  .news-card.featured { grid-column: 1 / -1; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .main-nav { display: none; flex-direction: column; position: fixed;
+    top: 68px; left: 0; right: 0; background: var(--blue-dark);
+    padding: 20px 24px; gap: 4px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .main-nav.open { display: flex; }
+  .hamburger { display: flex; }
+  .header-phone { display: none; }
+
+  .hero { padding: 100px 24px 48px; }
+  .hero-content { grid-template-columns: 1fr; text-align: center; }
+  .hero-visual { display: none; }
+  .hero-cta { justify-content: center; }
+  .hero-stats { margin: 0 auto; }
+
+  .about-inner { grid-template-columns: 1fr; }
+  .about-badge { display: none; }
+  .service-item { flex-direction: column; align-items: flex-start; }
+  .serv-img { width: 100%; height: 140px; }
+  .news-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .footer-bottom { flex-direction: column; gap: 8px; }
+  .cta-form { flex-direction: column; }
+  .cta-form input { flex: 1 1 auto; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- AUTH MODALS -->
+<div id="authOverlay" class="auth-overlay hidden">
+  <div class="auth-modal" id="authModal">
+    <button class="modal-close" id="closeAuth">✕</button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Войти</button>
+      <button class="auth-tab" id="tabRegister" onclick="switchTab('register')">Регистрация</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="loginForm" class="auth-form">
+      <h2>Добро пожаловать</h2>
+      <p class="auth-sub">Войдите в свой аккаунт</p>
+      <div class="field-group">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="example@mail.com" />
+      </div>
+      <div class="field-group">
+        <label>Пароль</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" />
+      </div>
+      <div id="loginError" class="auth-error hidden"></div>
+      <button class="btn-primary btn-full" onclick="handleLogin()">Войти</button>
+      <p class="auth-switch">Нет аккаунта? <a href="#" onclick="switchTab('register')">Зарегистрироваться</a></p>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="registerForm" class="auth-form hidden">
+      <h2>Создать аккаунт</h2>
+      <p class="auth-sub">Заполните данные ниже</p>
+      <div class="field-group">
+        <label>Имя и фамилия</label>
+        <input type="text" id="regName" placeholder="Иван Иванов" />
+      </div>
+      <div class="field-group">
+        <label>Компания</label>
+        <input type="text" id="regCompany" placeholder="ТОО «Ваша компания»" />
+      </div>
+      <div class="field-group">
+        <label>Email</label>
+        <input type="email" id="regEmail" placeholder="example@mail.com" />
+      </div>
+      <div class="field-group">
+        <label>Пароль</label>
+        <input type="password" id="regPassword" placeholder="Минимум 6 символов" />
+      </div>
+      <div id="regError" class="auth-error hidden"></div>
+      <button class="btn-primary btn-full" onclick="handleRegister()">Зарегистрироваться</button>
+      <p class="auth-switch">Уже есть аккаунт? <a href="#" onclick="switchTab('login')">Войти</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <span class="logo-mark">E</span>
+      <span class="logo-text">ELTEX<span>Alatau</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#products">Продукты</a>
+      <a href="#solutions">Решения</a>
+      <a href="#services">Услуги</a>
+      <a href="#news">Новости</a>
+      <a href="#about">О компании</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <a href="tel:+77273397610" class="header-phone">+7 727 339-76-10</a>
+      <div id="userArea">
+        <button class="btn-outline btn-sm" onclick="openAuth()">Войти</button>
+      </div>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="circuit-lines"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">🇰🇿 Официальный производитель в Казахстане</div>
+    <h1 class="hero-title">
+      Сетевое оборудование<br/>
+      <span class="gradient-text">нового поколения</span>
+    </h1>
+    <p class="hero-desc">
+      ЭлтексАлатау — ведущий казахстанский производитель телекоммуникационного оборудования. Коммутаторы, маршрутизаторы, Wi-Fi, VoIP и IoT-решения для бизнеса любого масштаба.
+    </p>
+    <div class="hero-cta">
+      <button class="btn-primary btn-lg" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Смотреть каталог</button>
+      <a href="tel:+77273397610" class="btn-ghost btn-lg">Позвонить нам</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">10+</span><span class="stat-label">лет на рынке</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">500+</span><span class="stat-label">клиентов</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">200+</span><span class="stat-label">моделей</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="device-showcase">
+      <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&q=80" alt="Network Switch" class="hero-device" />
+      <div class="device-glow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY CHIPS -->
+<section class="categories-strip" id="products">
+  <div class="container">
+    <div class="cat-chips" id="catChips">
+      <button class="cat-chip active" data-cat="all">Все</button>
+      <button class="cat-chip" data-cat="switch">Коммутаторы</button>
+      <button class="cat-chip" data-cat="router">Маршрутизаторы</button>
+      <button class="cat-chip" data-cat="wifi">Wi-Fi</button>
+      <button class="cat-chip" data-cat="voip">VoIP</button>
+      <button class="cat-chip" data-cat="pon">xPON</button>
+      <button class="cat-chip" data-cat="iot">IoT</button>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS GRID -->
+<section class="products-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Каталог оборудования</h2>
+      <p>Ключевые продукты для построения современной инфраструктуры</p>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="solutions-section" id="solutions">
+  <div class="container">
+    <div class="section-header light">
+      <div class="section-eyebrow">Решения</div>
+      <h2>Готовые решения для вашего бизнеса</h2>
+    </div>
+    <div class="solutions-grid">
+      <div class="solution-card">
+        <div class="sol-icon">🏢</div>
+        <h3>Корпоративные сети</h3>
+        <p>Построение надёжной корпоративной инфраструктуры на базе коммутаторов MES и маршрутизаторов ESR</p>
+        <a href="#" class="sol-link">Подробнее →</a>
+      </div>
+      <div class="solution-card">
+        <div class="sol-icon">📡</div>
+        <h3>Сети ШПД</h3>
+        <p>Решения для провайдеров широкополосного доступа: GPON, XGS-PON с централизованным управлением ECCM</p>
+        <a href="#" class="sol-link">Подробнее →</a>
+      </div>
+      <div class="solution-card">
+        <div class="sol-icon">🏭</div>
+        <h3>Промышленные объекты</h3>
+        <p>Промышленные коммутаторы с защитой от перепадов напряжения для объектов с жёсткими условиями эксплуатации</p>
+        <a href="#" class="sol-link">Подробнее →</a>
+      </div>
+      <div class="solution-card">
+        <div class="sol-icon">🏨</div>
+        <h3>Гостиницы и ритейл</h3>
+        <p>Wi-Fi 6/7 инфраструктура для зон высокой плотности: торговые центры, гостиницы, стадионы</p>
+        <a href="#" class="sol-link">Подробнее →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Услуги</div>
+      <h2>Полный цикл поддержки</h2>
+    </div>
+    <div class="services-list">
+      <div class="service-item">
+        <div class="serv-num">01</div>
+        <div class="serv-content">
+          <h3>Контрактное производство</h3>
+          <p>Производим оборудование под брендом заказчика на казахстанских мощностях</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=300&q=70" alt="Production" class="serv-img" />
+      </div>
+      <div class="service-item">
+        <div class="serv-num">02</div>
+        <div class="serv-content">
+          <h3>Ремонт оборудования</h3>
+          <p>Сертифицированный сервисный центр, гарантийный и постгарантийный ремонт</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=300&q=70" alt="Repair" class="serv-img" />
+      </div>
+      <div class="service-item">
+        <div class="serv-num">03</div>
+        <div class="serv-content">
+          <h3>Программы обучения</h3>
+          <p>Академия Eltex: курсы по настройке и эксплуатации оборудования, сертификация специалистов</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=300&q=70" alt="Training" class="serv-img" />
+      </div>
+      <div class="service-item">
+        <div class="serv-num">04</div>
+        <div class="serv-content">
+          <h3>Тестирование оборудования</h3>
+          <p>Предоставляем демо-образцы для тестирования перед покупкой без дополнительных затрат</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=300&q=70" alt="Testing" class="serv-img" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="news-section" id="news">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Пресс-центр</div>
+      <h2>Последние новости</h2>
+    </div>
+    <div class="news-grid">
+      <div class="news-card featured">
+        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=700&q=80" alt="Wi-Fi 7" class="news-img" />
+        <div class="news-body">
+          <span class="news-tag">Новинка</span>
+          <h3>WEP-550K открывает эру корпоративного Wi-Fi 7</h3>
+          <p>Серийное производство уже в апреле 2026 года. Новая точка доступа обеспечивает максимальную скорость и минимальные задержки.</p>
+          <span class="news-date">23 марта 2026</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&q=70" alt="Academy" class="news-img" />
+        <div class="news-body">
+          <span class="news-tag">Обучение</span>
+          <h3>Академия Eltex — старт здесь, возможности везде</h3>
+          <span class="news-date">3 марта 2026</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?w=400&q=70" alt="Data center" class="news-img" />
+        <div class="news-body">
+          <span class="news-tag">Инфраструктура</span>
+          <h3>Строим сети ЦОД на решениях Eltex: текущая линейка и новинки</h3>
+          <span class="news-date">26 февраля 2026</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-text">
+        <div class="section-eyebrow">О компании</div>
+        <h2>Казахстанский производитель мирового уровня</h2>
+        <p>ЭлтексАлатау — один из первых казахстанских производителей телекоммуникационного оборудования. Мы являемся единственным официальным представителем завода Eltex в Казахстане и развиваем локализацию производства в Республике.</p>
+        <p>Компания предоставляет полный спектр решений: от проектирования до поставки, монтажа и технической поддержки. Наша цель — помочь казахстанскому бизнесу строить современную цифровую инфраструктуру.</p>
+        <div class="about-contacts">
+          <div class="contact-item">
+            <span class="c-icon">📍</span>
+            <span>г. Алматы, Гумилев 1</span>
+          </div>
+          <div class="contact-item">
+            <span class="c-icon">📞</span>
+            <a href="tel:+77273397610">+7 727 339-76-10</a>
+          </div>
+          <div class="contact-item">
+            <span class="c-icon">✉️</span>
+            <a href="mailto:post@eltexalatau.kz">post@eltexalatau.kz</a>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&q=80" alt="Office" class="about-img" />
+        <div class="about-badge">
+          <span class="badge-year">2014</span>
+          <span class="badge-label">Год основания</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT CTA -->
+<section class="cta-section" id="contacts">
+  <div class="container">
+    <div class="cta-inner">
+      <h2>Нужна консультация?</h2>
+      <p>Оставьте заявку и наш специалист свяжется с вами в течение часа</p>
+      <div class="cta-form">
+        <input type="text" id="ctaName" placeholder="Ваше имя" />
+        <input type="tel" id="ctaPhone" placeholder="+7 (___) ___-__-__" />
+        <button class="btn-primary" onclick="submitCTA()">Отправить заявку</button>
+      </div>
+      <div id="ctaSuccess" class="cta-success hidden">✅ Спасибо! Мы свяжемся с вами скоро.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <span class="logo-mark">E</span>
+          <span class="logo-text">ELTEX<span>Alatau</span></span>
+        </a>
+        <p>Официальный представитель Eltex в Казахстане</p>
+        <div class="social-links">
+          <a href="https://vk.com/eltexalatau" class="social-btn" target="_blank">VK</a>
+          <a href="https://www.facebook.com/eltexalatau.kz" class="social-btn" target="_blank">FB</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Продукты</h4>
+        <ul>
+          <li><a href="#">Коммутаторы MES</a></li>
+          <li><a href="#">Маршрутизаторы ESR</a></li>
+          <li><a href="#">Оборудование xPON</a></li>
+          <li><a href="#">Wi-Fi точки доступа</a></li>
+          <li><a href="#">VoIP телефония</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Услуги</h4>
+        <ul>
+          <li><a href="#">Контрактное производство</a></li>
+          <li><a href="#">Ремонт оборудования</a></li>
+          <li><a href="#">Программы обучения</a></li>
+          <li><a href="#">Тестирование</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Компания</h4>
+        <ul>
+          <li><a href="#">О нас</a></li>
+          <li><a href="#">Партнеры</a></li>
+          <li><a href="#">Вакансии</a></li>
+          <li><a href="#">Новости</a></li>
+          <li><a href="#">Контакты</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2014–2026 ЭлтексАлатау</span>
+      <span>г. Алматы, Гумилев 1</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast notification -->
+<div id="toast" class="toast hidden"></div>
+
+<script>
+// ============================================================
+// ELTEX ALATAU — APP.JS
+// Auth uses localStorage to persist users across sessions.
+// ============================================================
+
+// ===== DATA: Products =====
+const PRODUCTS = [
+  {
+    id: 1, cat: 'switch', badge: 'Новинка',
+    name: 'MES2300-24',
+    category: 'Коммутатор доступа',
+    specs: 'Уровень L3 • 128 Гбит/с',
+    tags: ['24x1G RJ-45', '4x10G SFP+', 'AC/DC'],
+    img: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&q=80'
+  },
+  {
+    id: 2, cat: 'switch', badge: 'Новинка',
+    name: 'MES2410-08DU',
+    category: 'Коммутатор PoE',
+    specs: 'Уровень L3 • 80 Гбит/с',
+    tags: ['8x2.5G PoE++', '2x10G SFP+', 'AC'],
+    img: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=400&q=80'
+  },
+  {
+    id: 3, cat: 'switch', badge: 'Новинка',
+    name: 'MES3300-16F',
+    category: 'Коммутатор агрегации',
+    specs: 'Уровень L3 • 112 Гбит/с',
+    tags: ['12x1G SFP', '4x10G SFP+', 'AC/DC'],
+    img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&q=80'
+  },
+  {
+    id: 4, cat: 'router', badge: 'Новинка',
+    name: 'ESR-3250',
+    category: 'Сервисный маршрутизатор',
+    specs: 'FW 53.3 Гбит/с • IPsec VPN 8.28 Гбит/с',
+    tags: ['8x1G Combo', '4x25G SFP28', 'AC/DC'],
+    img: 'https://images.unsplash.com/photo-1551808525-51a94da548ce?w=400&q=80'
+  },
+  {
+    id: 5, cat: 'router', badge: 'Новинка',
+    name: 'ME2001',
+    category: 'Маршрутизатор ядра',
+    specs: '300 Гбит/с',
+    tags: ['16x10G SFP+', '8x25G SFP28', '2x100G QSFP28'],
+    img: 'https://images.unsplash.com/photo-1580894908361-967195033215?w=400&q=80'
+  },
+  {
+    id: 6, cat: 'wifi', badge: 'Wi-Fi 7',
+    name: 'WEP-550K',
+    category: 'Точка доступа',
+    specs: 'Wi-Fi 7 • 802.11be',
+    tags: ['Wi-Fi 7', 'MU-MIMO 4x4', 'PoE'],
+    img: 'https://images.unsplash.com/photo-1606904825846-647eb07f5be2?w=400&q=80'
+  },
+  {
+    id: 7, cat: 'wifi', badge: 'Wi-Fi 6',
+    name: 'WEP-3L',
+    category: 'Точка доступа',
+    specs: 'Wi-Fi 6 • 802.11ax',
+    tags: ['2.4 / 5 ГГц', 'MU-MIMO 2x2', 'PoE 48/56В'],
+    img: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=400&q=80'
+  },
+  {
+    id: 8, cat: 'wifi', badge: null,
+    name: 'RG-5520G-Wax',
+    category: 'Wi-Fi 6 Модем',
+    specs: 'Wi-Fi 6 • 2.4/5 ГГц',
+    tags: ['1x2.5G WAN', 'MU-MIMO 2x2', 'Zigbee 3.0'],
+    img: 'https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=400&q=80'
+  },
+  {
+    id: 9, cat: 'voip', badge: 'Новинка',
+    name: 'TAU-8N.IP',
+    category: 'VoIP-шлюз',
+    specs: '8 портов FXS • TR-069',
+    tags: ['8 FXS портов', 'АТС функции', 'TR-069'],
+    img: 'https://images.unsplash.com/photo-1587614382346-4ec70e388b28?w=400&q=80'
+  },
+  {
+    id: 10, cat: 'voip', badge: null,
+    name: 'VP-17P',
+    category: 'IP-телефон',
+    specs: 'Гигабитные порты • 2 SIP аккаунта',
+    tags: ['1G Ethernet', '2 SIP', 'ЖК дисплей'],
+    img: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=400&q=80'
+  },
+  {
+    id: 11, cat: 'pon', badge: 'Новинка',
+    name: 'LTX-16',
+    category: 'OLT XGS-PON',
+    specs: '10G-PON • 120 Гбит/с',
+    tags: ['16x XGS-PON', '4x100G QSFP28', 'до 4096 ONT'],
+    img: 'https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?w=400&q=80'
+  },
+  {
+    id: 12, cat: 'pon', badge: 'Новинка',
+    name: 'NTX-1',
+    category: 'Абонентский терминал',
+    specs: '1 порт XGS-PON',
+    tags: ['XGS-PON', '10G порт', 'Компактный'],
+    img: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=400&q=80'
+  },
+  {
+    id: 13, cat: 'iot', badge: null,
+    name: 'SC-Platform',
+    category: 'IoT-платформа',
+    specs: 'Централизованное управление устройствами',
+    tags: ['IoT управление', 'Умный дом', 'API'],
+    img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&q=80'
+  },
+  {
+    id: 14, cat: 'switch', badge: 'В разработке',
+    name: 'MES3510S-08P',
+    category: 'Промышленный коммутатор',
+    specs: 'Уровень L3 • 24 Гбит/с',
+    tags: ['8x1G PoE+', '4x1G SFP', 'DC питание'],
+    img: 'https://images.unsplash.com/photo-1500673922987-e212871fec22?w=400&q=80'
+  },
+];
+
+// ===== AUTH SYSTEM =====
+const USERS_KEY = 'eltex_users';
+const SESSION_KEY = 'eltex_session';
+
+function getUsers() {
+  try { return JSON.parse(localStorage.getItem(USERS_KEY)) || []; }
+  catch { return []; }
+}
+function saveUsers(users) {
+  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+}
+function getSession() {
+  try { return JSON.parse(localStorage.getItem(SESSION_KEY)); }
+  catch { return null; }
+}
+function saveSession(user) {
+  localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+}
+function clearSession() {
+  localStorage.removeItem(SESSION_KEY);
+}
+
+function handleRegister() {
+  const name = document.getElementById('regName').value.trim();
+  const company = document.getElementById('regCompany').value.trim();
+  const email = document.getElementById('regEmail').value.trim().toLowerCase();
+  const password = document.getElementById('regPassword').value;
+  const errorEl = document.getElementById('regError');
+
+  if (!name || !email || !password) {
+    showAuthError(errorEl, 'Пожалуйста, заполните все обязательные поля.');
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showAuthError(errorEl, 'Введите корректный email адрес.');
+    return;
+  }
+  if (password.length < 6) {
+    showAuthError(errorEl, 'Пароль должен содержать минимум 6 символов.');
+    return;
+  }
+
+  const users = getUsers();
+  if (users.find(u => u.email === email)) {
+    showAuthError(errorEl, 'Пользователь с таким email уже зарегистрирован.');
+    return;
+  }
+
+  const user = { id: Date.now(), name, company, email, password, createdAt: new Date().toISOString() };
+  users.push(user);
+  saveUsers(users);
+  saveSession({ id: user.id, name: user.name, email: user.email, company: user.company });
+
+  closeAuth();
+  updateHeaderForUser();
+  showToast(`Добро пожаловать, ${user.name.split(' ')[0]}! 🎉`);
+}
+
+function handleLogin() {
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const password = document.getElementById('loginPassword').value;
+  const errorEl = document.getElementById('loginError');
+
+  if (!email || !password) {
+    showAuthError(errorEl, 'Введите email и пароль.');
+    return;
+  }
+
+  const users = getUsers();
+  const user = users.find(u => u.email === email && u.password === password);
+  if (!user) {
+    showAuthError(errorEl, 'Неверный email или пароль.');
+    return;
+  }
+
+  saveSession({ id: user.id, name: user.name, email: user.email, company: user.company });
+  closeAuth();
+  updateHeaderForUser();
+  showToast(`С возвращением, ${user.name.split(' ')[0]}!`);
+}
+
+function handleLogout() {
+  clearSession();
+  updateHeaderForUser();
+  showToast('Вы вышли из аккаунта.');
+}
+
+function showAuthError(el, msg) {
+  el.textContent = msg;
+  el.classList.remove('hidden');
+}
+
+function updateHeaderForUser() {
+  const session = getSession();
+  const userArea = document.getElementById('userArea');
+  if (session) {
+    const initials = session.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+    userArea.innerHTML = `
+      <div class="user-menu">
+        <div class="user-avatar">${initials}</div>
+        <span class="user-name">${session.name.split(' ')[0]}</span>
+        <button class="btn-logout" onclick="handleLogout()">Выйти</button>
+      </div>`;
+  } else {
+    userArea.innerHTML = `<button class="btn-outline btn-sm" onclick="openAuth()">Войти</button>`;
+  }
+}
+
+// ===== MODAL =====
+function openAuth() {
+  document.getElementById('authOverlay').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('loginError').classList.add('hidden');
+  document.getElementById('regError').classList.add('hidden');
+}
+function closeAuth() {
+  document.getElementById('authOverlay').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+function switchTab(tab) {
+  const isLogin = tab === 'login';
+  document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+  document.getElementById('registerForm').classList.toggle('hidden', isLogin);
+  document.getElementById('tabLogin').classList.toggle('active', isLogin);
+  document.getElementById('tabRegister').classList.toggle('active', !isLogin);
+  document.getElementById('loginError').classList.add('hidden');
+  document.getElementById('regError').classList.add('hidden');
+}
+
+document.getElementById('closeAuth').addEventListener('click', closeAuth);
+document.getElementById('authOverlay').addEventListener('click', (e) => {
+  if (e.target === document.getElementById('authOverlay')) closeAuth();
+});
+
+// ===== PRODUCTS =====
+let activeCat = 'all';
+
+function renderProducts(cat) {
+  activeCat = cat;
+  const grid = document.getElementById('productsGrid');
+  const filtered = cat === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === cat);
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card" onclick="handleProductClick(${p.id})">
+      <div class="product-img-wrap">
+        <img class="product-card-img" src="${p.img}" alt="${p.name}" loading="lazy" />
+        ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+      </div>
+      <div class="product-card-body">
+        <div class="product-category">${p.category}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-specs">${p.specs}</div>
+        <div>${p.tags.map(t => `<span class="product-spec-tag">${t}</span>`).join('')}</div>
+        <div class="product-footer">
+          <a class="product-action" href="#">Подробнее →</a>
+          <button class="btn-primary btn-sm" onclick="event.stopPropagation(); addToCart(${p.id})">Запросить цену</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function handleProductClick(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (p) showToast(`📦 ${p.name} — ${p.category}`);
+}
+
+function addToCart(id) {
+  const session = getSession();
+  if (!session) {
+    openAuth();
+    showToast('Войдите, чтобы сделать запрос');
+    return;
+  }
+  const p = PRODUCTS.find(x => x.id === id);
+  showToast(`✅ Запрос на ${p.name} отправлен`);
+}
+
+// Category chip listeners
+document.getElementById('catChips').addEventListener('click', (e) => {
+  const chip = e.target.closest('.cat-chip');
+  if (!chip) return;
+  document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+  chip.classList.add('active');
+  renderProducts(chip.dataset.cat);
+});
+
+// ===== CTA FORM =====
+function submitCTA() {
+  const name = document.getElementById('ctaName').value.trim();
+  const phone = document.getElementById('ctaPhone').value.trim();
+  if (!name || !phone) { showToast('Заполните имя и телефон'); return; }
+  document.getElementById('ctaSuccess').classList.remove('hidden');
+  document.getElementById('ctaName').value = '';
+  document.getElementById('ctaPhone').value = '';
+  setTimeout(() => document.getElementById('ctaSuccess').classList.add('hidden'), 4000);
+}
+
+// ===== HEADER SCROLL =====
+window.addEventListener('scroll', () => {
+  document.getElementById('siteHeader').classList.toggle('scrolled', scrollY > 40);
+});
+
+// ===== HAMBURGER MENU =====
+function toggleMenu() {
+  document.getElementById('mainNav').classList.toggle('open');
+}
+
+// ===== TOAST =====
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.add('hidden'), 3000);
+}
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+  renderProducts('all');
+  updateHeaderForUser();
+});
+
+</script>
+</body>
+</html>
